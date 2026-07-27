@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare Vision AI | Student Mental Wellness Assistant</title>
+    <meta name="description" content="AI-Powered Student Mental Wellness Assistant featuring real-time emotion detection, multilingual support, and intelligent wellness guidance.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Interactive Background Canvas -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Ambient Blur Glow Elements -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z"/>
+                        <path d="M12 6a6 6 0 0 1 6 6c0 3.314-2.686 6-6 6s-6-2.686-6-6 2.686-6 6-6z"/>
+                        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="logo-text">MindCare <span class="accent-text">Vision AI</span></span>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+                <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
+                <a href="#analysis" class="nav-link" data-i18n="nav_analysis">AI Analysis</a>
+                <a href="#dashboard" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+                <a href="#chatbot" class="nav-link" data-i18n="nav_chatbot">Chatbot</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Language Selector Dropdown -->
+                <div class="lang-selector">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <select id="language-select" aria-label="Select Language">
+                        <option value="en">English</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                        <option value="te">Telugu (తెలుగు)</option>
+                        <option value="ml">Malayalam (മലയാളം)</option>
+                        <option value="kn">Kannada (கன்னட)</option>
+                        <option value="fr">French (Français)</option>
+                        <option value="de">German (Deutsch)</option>
+                        <option value="es">Spanish (Español)</option>
+                        <option value="ja">Japanese (日本語)</option>
+                        <option value="zh">Chinese (中文)</option>
+                        <option value="ar">Arabic (العربية)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-secondary" id="btn-login" data-i18n="btn_login">Login</button>
+                <button class="btn btn-primary ripple" id="btn-get-started" data-i18n="btn_get_started">Get Started</button>
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        <span data-i18n="hero_badge">Next-Gen Student Wellness AI</span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="hero_title">
+                        AI-Powered Student Mental Wellness Assistant
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero_subtitle">
+                        Understand emotions through AI-powered facial expression analysis and multilingual intelligent conversations.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#analysis" class="btn btn-primary btn-lg ripple" data-i18n="btn_start_analysis">Start Analysis</a>
+                        <a href="#features" class="btn btn-glass btn-lg ripple" data-i18n="btn_learn_more">Learn More</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-target="98.4">0</span><span class="stat-symbol">%</span>
+                            <span class="stat-label" data-i18n="stat_accuracy">Detection Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-target="12">0</span><span class="stat-symbol">+</span>
+                            <span class="stat-label" data-i18n="stat_languages">Languages Supported</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-target="24">0</span><span class="stat-symbol">/7</span>
+                            <span class="stat-label" data-i18n="stat_support">Instant AI Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="ai-illustration-container">
+                        <div class="ai-core-orb"></div>
+                        <div class="orbit-ring ring-1"></div>
+                        <div class="orbit-ring ring-2"></div>
+                        
+                        <!-- Floating Glass Cards -->
+                        <div class="glass-card float-card card-1">
+                            <div class="card-icon happy">😊</div>
+                            <div>
+                                <h4>Status: Emotion Detected</h4>
+                                <p>Relaxed & Focused (96%)</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card float-card card-2">
+                            <div class="card-icon ai">🤖</div>
+                            <div>
+                                <h4>MindCare Assistant</h4>
+                                <p>Ready for mindfulness session</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card float-card card-3">
+                            <div class="card-icon alert">⚡</div>
+                            <div>
+                                <h4>Stress Level</h4>
+                                <p>Optimal Range</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 data-i18n="features_title">Comprehensive Wellness Intelligence</h2>
+                    <p data-i18n="features_subtitle">Advanced multimodal AI tools designed to support student mental health and emotional well-being.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="glass-card feature-card reveal">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </div>
+                        <h3 data-i18n="feat_1_title">Real-Time Face Emotion Detection</h3>
+                        <p data-i18n="feat_1_desc">Instant visual analysis identifying emotional nuances like calm, anxiety, joy, or fatigue with high precision.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="glass-card feature-card reveal">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3 data-i18n="feat_2_title">Empathetic AI Chatbot</h3>
+                        <p data-i18n="feat_2_desc">Cognitive behavioral support assistant offering dynamic coping mechanisms, exam tips, and active listening.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="glass-card feature-card reveal">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h3 data-i18n="feat_3_title">Multiple Languages</h3>
+                        <p data-i18n="feat_3_desc">Break language barriers with support for 12 global and regional languages including Tamil, Hindi, and Spanish.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="glass-card feature-card reveal">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        </div>
+                        <h3 data-i18n="feat_4_title">Mood Analytics Dashboard</h3>
+                        <p data-i18n="feat_4_desc">Track long-term emotional trajectory through interactive HTML canvas charts and personalized progress metrics.</p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="glass-card feature-card reveal">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </div>
+                        <h3 data-i18n="feat_5_title">Voice Interactive Assistant</h3>
+                        <p data-i18n="feat_5_desc">Seamless voice recognition and speech synthesis for natural hands-free conversations and guided audio exercises.</p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="glass-card feature-card reveal">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3 data-i18n="feat_6_title">Privacy & End-To-End Security</h3>
+                        <p data-i18n="feat_6_desc">Your emotional data stays encrypted and local to your session with full privacy compliance and zero unauthorized logging.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FACE ANALYSIS PAGE / SECTION -->
+        <section id="analysis" class="analysis-section">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 data-i18n="analysis_title">Real-Time AI Facial Expression Analysis</h2>
+                    <p data-i18n="analysis_subtitle">Activate your camera or run simulation to analyze visible emotional indicators in real time.</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <!-- Webcam Interface -->
+                    <div class="glass-card webcam-container reveal">
+                        <div class="webcam-viewport">
+                            <video id="webcam-video" autoplay playsinline muted></video>
+                            <canvas id="webcam-canvas"></canvas>
+                            
+                            <!-- Overlay AI Scanning Grid -->
+                            <div class="scanner-overlay" id="scanner-overlay">
+                                <div class="scanner-line"></div>
+                                <div class="scanner-box"></div>
+                                <span class="scanner-status" id="scanner-status">AI System Ready</span>
+                            </div>
+
+                            <div class="camera-fallback" id="camera-fallback">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                    <circle cx="12" cy="13" r="4"/>
+                                </svg>
+                                <p data-i18n="cam_inactive">Camera preview inactive. Click "Start Camera" or "Analyze Emotion".</p>
+                            </div>
+                        </div>
+
+                        <div class="webcam-controls">
+                            <button class="btn btn-secondary ripple" id="btn-start-cam">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                                <span data-i18n="btn_start_cam">Start Camera</span>
+                            </button>
+                            <button class="btn btn-secondary ripple" id="btn-stop-cam" disabled>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                                <span data-i18n="btn_stop_cam">Stop Camera</span>
+                            </button>
+                            <button class="btn btn-primary ripple" id="btn-analyze">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span data-i18n="btn_analyze">Analyze Emotion</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Emotion Display Card -->
+                    <div class="glass-card emotion-display-card reveal" id="emotion-card">
+                        <div class="emotion-header">
+                            <span class="emotion-badge" id="emotion-badge">Awaiting Input</span>
+                            <span class="timestamp" id="emotion-time">--:--:--</span>
+                        </div>
+
+                        <div class="emotion-main-result">
+                            <div class="emotion-emoji" id="emotion-emoji">😐</div>
+                            <div>
+                                <h3 id="emotion-label" data-i18n="label_neutral">Neutral</h3>
+                                <p class="emotion-status-text" id="emotion-status-text">Click Analyze to start neural pattern evaluation.</p>
+                            </div>
+                        </div>
+
+                        <div class="confidence-meter-box">
+                            <div class="meter-label-row">
+                                <span data-i18n="confidence_rate">AI Confidence Level</span>
+                                <span id="confidence-percentage">0%</span>
+                            </div>
+                            <div class="meter-bar-outer">
+                                <div class="meter-bar-inner" id="confidence-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Radial Progress Visualizer -->
+                        <div class="radial-progress-wrapper">
+                            <svg class="radial-progress-svg" viewBox="0 0 100 100">
+                                <circle class="circle-bg" cx="50" cy="50" r="42"></circle>
+                                <circle class="circle-fill" id="radial-circle-fill" cx="50" cy="50" r="42"></circle>
+                            </svg>
+                            <div class="radial-content">
+                                <span class="radial-value" id="radial-value">0%</span>
+                                <span class="radial-tag" data-i18n="accuracy_tag">Match Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 data-i18n="dash_title">Mood Analytics & Trends</h2>
+                    <p data-i18n="dash_subtitle">Comprehensive overview of emotional balance, session history, and metrics.</p>
+                </div>
+
+                <!-- Dashboard Stat Cards -->
+                <div class="dashboard-stats-grid reveal">
+                    <div class="glass-card stat-card">
+                        <div class="stat-card-header">
+                            <span data-i18n="stat_today">Today's Mood</span>
+                            <span class="stat-icon">🌟</span>
+                        </div>
+                        <h3 id="dash-today-mood">Balanced</h3>
+                        <p class="stat-trend positive">↑ 12% improvement</p>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <div class="stat-card-header">
+                            <span data-i18n="stat_weekly">Weekly Average</span>
+                            <span class="stat-icon">📈</span>
+                        </div>
+                        <h3 id="dash-weekly-mood">78 / 100</h3>
+                        <p class="stat-sub">Optimal mental balance</p>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <div class="stat-card-header">
+                            <span data-i18n="stat_sessions">Total AI Sessions</span>
+                            <span class="stat-icon">💬</span>
+                        </div>
+                        <h3 id="dash-total-sessions" class="stat-num" data-target="24">0</h3>
+                        <p class="stat-sub">Interactive interactions</p>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <div class="stat-card-header">
+                            <span data-i18n="stat_avg_confidence">Avg AI Confidence</span>
+                            <span class="stat-icon">🧠</span>
+                        </div>
+                        <h3 id="dash-avg-confidence">94.8%</h3>
+                        <p class="stat-sub">High precision model</p>
+                    </div>
+                </div>
+
+                <!-- Canvas Charts Grid -->
+                <div class="charts-grid reveal">
+                    <div class="glass-card chart-card">
+                        <h3 data-i18n="chart_weekly_title">7-Day Emotional Trajectory</h3>
+                        <div class="canvas-container">
+                            <canvas id="weekly-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card chart-card">
+                        <h3 data-i18n="chart_distribution_title">Emotion Distribution Breakdown</h3>
+                        <div class="canvas-container">
+                            <canvas id="distribution-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline / History Cards -->
+                <div class="timeline-section reveal">
+                    <h3 data-i18n="timeline_title" class="timeline-heading">Recent Emotion Scan Timeline</h3>
+                    <div class="timeline-list" id="timeline-list">
+                        <!-- Dynamic timeline items populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHATBOT SECTION -->
+        <section id="chatbot" class="chatbot-section">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 data-i18n="chat_title">MindCare AI Wellness Companion</h2>
+                    <p data-i18n="chat_subtitle">Interactive supportive assistant with real-time text and speech feedback.</p>
+                </div>
+
+                <div class="glass-card chatbot-window reveal">
+                    <div class="chat-header">
+                        <div class="chat-bot-info">
+                            <div class="chat-avatar">🤖</div>
+                            <div>
+                                <h4>MindCare Vision AI</h4>
+                                <span class="status-online"><span class="dot"></span> Online | Multilingual Mode</span>
+                            </div>
+                        </div>
+
+                        <div class="chat-header-actions">
+                            <button class="btn-icon" id="btn-toggle-speech" title="Toggle Speech Output">
+                                <svg id="speech-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            </button>
+                            <button class="btn-icon" id="btn-clear-chat" title="Clear History">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages Container -->
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Initial Bot Greeting -->
+                        <div class="chat-bubble bot-bubble">
+                            <div class="chat-text" data-i18n="bot_greeting">Hello! I'm MindCare Vision AI. How are you feeling today? You can share your feelings, exam stress, or general thoughts with me.</div>
+                            <span class="chat-time">Just now</span>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <!-- Chat Input Controls -->
+                    <div class="chat-input-area">
+                        <button class="btn-icon mic-btn" id="btn-mic" title="Voice Input">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </button>
+
+                        <input type="text" id="chat-input" placeholder="Type how you are feeling (e.g., 'stressed', 'happy', 'exam tips')..." aria-label="Type your message">
+
+                        <button class="btn btn-primary send-btn ripple" id="btn-send">
+                            <span data-i18n="btn_send">Send</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 data-i18n="contact_title">Get In Touch</h2>
+                    <p data-i18n="contact_subtitle">Have questions or want to integrate MindCare Vision AI into your campus? Reach out to us.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="glass-card contact-info-card reveal">
+                        <h3 data-i18n="contact_info_heading">Contact Information</h3>
+                        <p data-i18n="contact_info_desc">Our dedicated student wellness and support team is here to assist 24/7.</p>
+
+                        <div class="info-items">
+                            <div class="info-item">
+                                <div class="info-icon">📧</div>
+                                <div>
+                                    <strong>Email</strong>
+                                    <p>support@mindcarevision.ai</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">📞</div>
+                                <div>
+                                    <strong>Phone Support</strong>
+                                    <p>+1 (800) 555-MIND</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">📍</div>
+                                <div>
+                                    <strong>Location</strong>
+                                    <p>Innovation Center, Tech Hub HQ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card contact-form-card reveal">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name" data-i18n="form_name">Your Name</label>
+                                <input type="text" id="contact-name" placeholder="CYBER KING" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email" data-i18n="form_email">Email Address</label>
+                                <input type="email" id="contact-email" placeholder="BALAJI.COM" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message" data-i18n="form_message">Message</label>
+                                <textarea id="contact-message" rows="4" placeholder="How can we assist you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary ripple w-100" data-i18n="form_submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEDICAL DISCLAIMER CARD -->
+        <section class="disclaimer-section">
+            <div class="container">
+                <div class="glass-card disclaimer-card reveal">
+                    <div class="disclaimer-icon">⚠️</div>
+                    <div class="disclaimer-text">
+                        <h4 data-i18n="disclaimer_title">Important Medical & Health Disclaimer</h4>
+                        <p data-i18n="disclaimer_body">
+                            This application estimates visible facial expressions for wellness support only. It does not diagnose mental health conditions. If you are experiencing significant emotional distress, please seek support from a qualified mental health professional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-text">MindCare <span class="accent-text">Vision AI</span></span>
+                </a>
+                <p data-i18n="footer_tagline">Empowering student minds with artificial intelligence and compassionate technology.</p>
+            </div>
+
+            <div class="footer-links-group">
+                <h4 data-i18n="footer_links">Quick Links</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#features" data-i18n="nav_features">Features</a></li>
+                    <li><a href="#analysis" data-i18n="nav_analysis">AI Analysis</a></li>
+                    <li><a href="#dashboard" data-i18n="nav_dashboard">Dashboard</a></li>
+                    <li><a href="#chatbot" data-i18n="nav_chatbot">Chatbot</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4 data-i18n="footer_legal">Legal & Safety</h4>
+                <ul>
+                    <li><a href="#" onclick="alert('Privacy Policy: All biometric metrics are processed locally.'); return false;">Privacy Policy</a></li>
+                    <li><a href="#" onclick="alert('Terms of Service: Intended strictly for student wellness assistance.'); return false;">Terms of Service</a></li>
+                    <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p>&copy; 2026 MindCare Vision AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL (Login / Get Started) -->
+    <div class="modal-backdrop" id="modal-backdrop">
+        <div class="glass-card modal-card" id="modal-card">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <h3 id="modal-title">Welcome to MindCare Vision AI</h3>
+            <p id="modal-subtitle">Access your personalized mental health workspace.</p>
+            
+            <form id="auth-form" class="auth-form">
+                <div class="form-group">
+                    <label for="auth-email">Student Email</label>
+                    <input type="email" id="auth-email" placeholder="student@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="auth-pass">Password</label>
+                    <input type="password" id="auth-pass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary ripple w-100" id="btn-auth-submit">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
